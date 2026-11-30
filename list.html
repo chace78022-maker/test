@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실험 노트 - 기록 목록</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="list">
+  <main>
+    <h1>기록 목록</h1>
+    <p class="sub">제목을 누르면 내용이 펼쳐져요.</p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" data-view="list" aria-selected="true">목록</button>
+      <button role="tab" data-view="stats" aria-selected="false">통계</button>
+    </div>
+
+    <section id="view-list">
+      <div class="filters">
+        <input type="search" id="search" placeholder="주제·결과 검색" aria-label="검색">
+        <select id="field-filter" aria-label="분야 선택">
+          <option value="">전체</option>
+          <option>물리</option>
+          <option>화학</option>
+          <option>생명</option>
+          <option>지구과학</option>
+          <option>기타</option>
+        </select>
+      </div>
+      <div id="list"><div class="notice">기록을 불러오는 중...</div></div>
+    </section>
+
+    <section id="view-stats" hidden>
+      <div id="stats"></div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="write.html">새 실험 기록하기</a>
+    </div>
+  </main>
+
+  <nav class="tabbar" aria-label="주요 메뉴">
+    <a href="index.html">홈</a>
+    <a href="write.html">기록하기</a>
+    <a href="list.html" aria-current="page">기록 목록</a>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
