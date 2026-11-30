@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과학 실험 노트 - 메인</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #f4f7f6; padding: 20px; }
+    nav { background: #2c3e50; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    .container { max-width: 800px; margin: 0 auto; }
+    .card { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .stat-box { display: flex; justify-content: space-around; text-align: center; }
+    .stat-number { font-size: 2em; color: #3498db; font-weight: bold; }
+    .search-box { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    .item { border: 1px solid #ddd; padding: 15px; border-radius: 5px; margin-bottom: 10px; cursor: pointer; background: #fafafa; }
+    .item-header { display: flex; justify-content: space-between; font-weight: bold; }
+    .accordion-content { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee; }
+    .accordion-content.active { display: block; }
+    .tag { display: inline-block; background: #e0e0e0; padding: 3px 8px; border-radius: 3px; font-size: 0.8em; margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">홈/목록</a>
+      <a href="write.html">실험 기록하기</a>
+      <a href="detail.html">상세 검색</a>
+    </nav>
+
+    <div class="card stat-box">
+      <div>
+        <h3>총 실험 건수</h3>
+        <div class="stat-number" id="totalCount">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>실험 목록 (클릭하여 접기/펼치기)</h2>
+      <br>
+      <input type="text" id="searchInput" class="search-box" placeholder="실험 주제 검색..." onkeyup="filterList()">
+      <div id="experimentList">로딩 중...</div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_URL";https://script.google.com/macros/s/AKfycbyKMvog_MC6igwflquuR1HqSRf8PRfpOc9EAYu1AcHcEabjNcgsAOwCmP8446NKZVMl4Q/exec
+    let experiments = [];
+
+    async function loadData() {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        experiments = await res.json();
+        document.getElementById('totalCount').innerText = experiments.length;
+        renderList(experiments);
+      } catch (err) {
+        document.getElementById('experimentList').innerText = "데이터를 불러오는 데 실패했습니다.";
+      }
+    }
+
+    function renderList(list) {
+      const container = document.getElementById('experimentList');
+      if (list.length === 0) {
+        container.innerHTML = "<p>기록된 실험이 없습니다.</p>";
+        return;
+      }
+      container.innerHTML = list.map((exp, idx) => `
+        <div class="item" onclick="toggleAccordion(${idx})">
+          <div class="item-header">
+            <span>🔬 ${exp.title}</span>
+            <small>${exp.date}</small>
+          </div>
+          <div class="accordion-content" id="acc-${idx}">
+            <p><strong>예상 결과:</strong> ${exp.expected}</p>
+            <p><strong>실험 결과:</strong> ${exp.result}</p>
+            <p><strong>아쉬웠던 점:</strong> ${exp.regret}</p>
+            <p><strong>인상 깊었던 점:</strong> ${exp.impression}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordion(idx) {
+      const el = document.getElementById(`acc-${idx}`);
+      el.classList.toggle('active');
+    }
+
+    function filterList() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = experiments.filter(e => e.title.toLowerCase().includes(query));
+      renderList(filtered);
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
