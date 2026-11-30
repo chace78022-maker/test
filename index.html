@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실험 노트 - 홈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <main>
+    <h1>예상은 어땠고,<br>결과는 어땠을까?</h1>
+    <p class="sub">과학 실험을 하고 나면 바로 기록해 두세요. 예상 결과와 실험 결과를 나란히 남기면 무엇이 달랐는지 한눈에 보여요.</p>
+
+    <div class="panel">
+      <p id="summary" class="notice">기록을 불러오는 중...</p>
+      <div class="btn-row">
+        <a class="btn" href="write.html">실험 기록하기</a>
+        <a class="btn ghost" href="list.html">기록 보러 가기</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>이렇게 기록해요</h2>
+      <p><strong>실험 주제</strong>와 <strong>예상 결과</strong>를 먼저 적고, 실험 후 <strong>실험 결과</strong>를 적어요.</p>
+      <p style="margin-bottom:0">마지막으로 <strong>아쉬웠던 점</strong>과 <strong>인상 깊었던 점</strong>을 남기면 다음 실험이 더 좋아져요.</p>
+    </div>
+  </main>
+
+  <nav class="tabbar" aria-label="주요 메뉴">
+    <a href="index.html" aria-current="page">홈</a>
+    <a href="write.html">기록하기</a>
+    <a href="list.html">기록 목록</a>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
