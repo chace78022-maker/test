@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과학 실험일지 데이터베이스</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1>🧪 과학 실험일지</h1>
+      <p class="subtitle">실험 데이터 기록 및 결과 분석 시스템</p>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('list')">📋 실험 목록</button>
+      <button class="tab-btn" onclick="switchTab('write')">✏️ 새 일지 작성</button>
+      <button class="tab-btn" onclick="switchTab('settings')">⚙️ 시트 연동 설정</button>
+    </nav>
+
+    <main class="content">
+      <!-- 1. 실험 목록 페이지 -->
+      <section id="tab-list" class="tab-content active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-total">0</span>
+            <span class="stat-label">총 등록 실험</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-sync">Local</span>
+            <span class="stat-label">DB 연동 상태</span>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="실험 주제 검색어를 입력하세요...">
+          <button class="btn primary-btn" onclick="executeSearch()">검색</button>
+          <button class="btn secondary-btn" onclick="resetSearch()">초기화</button>
+        </div>
+
+        <div id="logs-container" class="logs-list">
+          <!-- 일지 카드가 JS로 dynamic하게 생성됩니다 -->
+        </div>
+      </section>
+
+      <!-- 2. 실험 작성 페이지 -->
+      <section id="tab-write" class="tab-content">
+        <form id="exp-form" onsubmit="handleFormSubmit(event)" class="form-container">
+          <div class="form-group">
+            <label for="exp-topic">실험 주제 <span class="required">*</span></label>
+            <input type="text" id="exp-topic" required placeholder="예: 카탈레이스 효소 반응 속도 측정 실험">
+          </div>
+
+          <div class="form-group">
+            <label for="exp-expected">예상 결과 <span class="required">*</span></label>
+            <textarea id="exp-expected" rows="3" required placeholder="실험 전 가설 및 예상되는 결과를 적으세요..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="exp-result">실험 결과 <span class="required">*</span></label>
+            <textarea id="exp-result" rows="3" required placeholder="실제 정량적/정성적 실험 결과를 적으세요..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="exp-regrets">아쉬웠던 점</label>
+            <textarea id="exp-regrets" rows="2" placeholder="실험 과정에서의 오차 원인이나 아쉬운 점을 적으세요..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="exp-memorable">인상 깊었던 점</label>
+            <textarea id="exp-memorable" rows="2" placeholder="실험을 통해 새롭게 알게 된 점이나 느낀 점을 적으세요..."></textarea>
+          </div>
+
+          <button type="submit" class="btn submit-btn" id="btn-submit">실험일지 제출 및 DB 저장</button>
+        </form>
+      </section>
+
+      <!-- 3. 시트 연동 설정 페이지 -->
+      <section id="tab-settings" class="tab-content">
+        <div class="settings-card">
+          <h3>📊 Google Sheet DB 연동</h3>
+          <p>구글 앱스 스크립트(Google Apps Script) 배포 URL을 등록하면 구글 시트와 실시간 연동됩니다.</p>
+
+          <div class="form-group">
+            <label for="api-url-input">Google Web App URL</label>
+            <input type="url" id="api-url-input" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+
+          <div class="btn-group">
+            <button class="btn primary-btn" onclick="saveApiUrl()">URL 저장</button>
+            <button class="btn secondary-btn" onclick="openModal()">구글 시트 설정 가이드 보기</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 상세보기 & 가이드 모달 (상호작용) -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
