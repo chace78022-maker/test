@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과학 실험 노트 - 작성</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #f4f7f6; padding: 20px; }
+    nav { background: #2c3e50; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    .container { max-width: 600px; margin: 0 auto; background: white; padding: 25px; border-radius: 8px; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input[type="text"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    textarea { height: 80px; resize: vertical; }
+    button { width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 5px; font-size: 1em; cursor: pointer; }
+    button:disabled { background: #95a5a6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">홈/목록</a>
+      <a href="write.html">실험 기록하기</a>
+      <a href="detail.html">상세 검색</a>
+    </nav>
+
+    <h2>🧪 새 과학 실험 기록 작성</h2>
+    <br>
+    <form id="expForm">
+      <div class="form-group">
+        <label>실험 주제</label>
+        <input type="text" id="title" required placeholder="예: 광합성 속도 측정 실험">
+      </div>
+      <div class="form-group">
+        <label>예상 결과</label>
+        <textarea id="expected" required placeholder="실험 시작 전 예상한 결과를 적어주세요."></textarea>
+      </div>
+      <div class="form-group">
+        <label>실험 결과</label>
+        <textarea id="result" required placeholder="실제 도출된 결과를 작성하세요."></textarea>
+      </div>
+      <div class="form-group">
+        <label>아쉬웠던 점</label>
+        <textarea id="regret" placeholder="오차 원인이나 개선할 점을 적으세요."></textarea>
+      </div>
+      <div class="form-group">
+        <label>인상 깊었던 점</label>
+        <textarea id="impression" placeholder="느낀 점이나 흥미로웠던 부분을 적으세요."></textarea>
+      </div>
+      <button type="submit" id="submitBtn">저장하기</button>
+    </form>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_URL";
+
+    document.getElementById('expForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerText = "저장 중...";
+
+      const payload = {
+        title: document.getElementById('title').value,
+        expected: document.getElementById('expected').value,
+        result: document.getElementById('result').value,
+        regret: document.getElementById('regret').value,
+        impression: document.getElementById('impression').value
+      };
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {https://script.google.com/macros/s/AKfycbyKMvog_MC6igwflquuR1HqSRf8PRfpOc9EAYu1AcHcEabjNcgsAOwCmP8446NKZVMl4Q/exec
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        alert('성공적으로 저장되었습니다!');
+        window.location.href = 'index.html';
+      } catch (err) {
+        alert('저장에 실패했습니다.');
+        btn.disabled = false;
+        btn.innerText = "저장하기";
+      }
+    });
+  </script>
+</body>
+</html>
