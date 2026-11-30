@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실험 노트 - 기록하기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="write">
+  <main>
+    <h1>실험 기록하기</h1>
+    <p class="sub">저장하면 구글 시트에 한 줄로 쌓여요.</p>
+
+    <form id="record-form" class="panel" autocomplete="off">
+      <div class="field">
+        <label for="topic">실험 주제</label>
+        <input type="text" id="topic" name="topic" maxlength="60" placeholder="예: 식초와 베이킹소다 반응" required>
+      </div>
+
+      <div class="field">
+        <label for="field">분야</label>
+        <select id="field" name="field">
+          <option>물리</option>
+          <option>화학</option>
+          <option>생명</option>
+          <option>지구과학</option>
+          <option>기타</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="expected">예상 결과 <span class="hint">실험 전에 생각한 결과</span></label>
+        <textarea id="expected" name="expected" maxlength="500" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="result">실험 결과 <span class="hint">실제로 관찰한 결과</span></label>
+        <textarea id="result" name="result" maxlength="500" required></textarea>
+      </div>
+
+      <fieldset class="field">
+        <legend>예상과 비교하면?</legend>
+        <div class="choices">
+          <label><input type="radio" name="match" value="일치" checked>일치</label>
+          <label><input type="radio" name="match" value="부분일치">부분일치</label>
+          <label><input type="radio" name="match" value="불일치">불일치</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="regret">아쉬웠던 점 <span class="hint">선택</span></label>
+        <textarea id="regret" name="regret" maxlength="500"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="impress">인상 깊었던 점 <span class="hint">선택</span></label>
+        <textarea id="impress" name="impress" maxlength="500"></textarea>
+      </div>
+
+      <div id="status" role="status" aria-live="polite"></div>
+      <div class="btn-row">
+        <button type="submit" id="submit" class="btn">기록 저장하기</button>
+        <a class="btn ghost" href="list.html">기록 목록</a>
+      </div>
+    </form>
+  </main>
+
+  <nav class="tabbar" aria-label="주요 메뉴">
+    <a href="index.html">홈</a>
+    <a href="write.html" aria-current="page">기록하기</a>
+    <a href="list.html">기록 목록</a>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
